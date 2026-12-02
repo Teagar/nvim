@@ -1,7 +1,7 @@
-NvimConfig = {}
-NvimConfig.core = {}
-NvimConfig.config = {}
-NvimConfig.plugins = {}
-
-require("core.globals")
-require("core.requires")
+require("config.settings")
+require("config.lazy")
+require("config.mappings")
+require("config.functions")
+require("config.highlights")
+require("config.lsp")
+-- require("config.debug") -- DebugMode

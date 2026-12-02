@@ -1,4 +1,8 @@
-NvimConfig.config.functions = {
+local augroup = vim.api.nvim_create_augroup
+local autocmd = vim.api.nvim_create_autocmd
+local wo = vim.wo
+
+local M = {
   relative_number = function()
     local numbertoggle = augroup("numbertoggle", { clear = true })
 
@@ -39,5 +43,7 @@ NvimConfig.config.functions = {
 
 }
 
-NvimConfig.config.functions.relative_number()
-NvimConfig.config.functions.cursorline_buffer()
+M.relative_number()
+M.cursorline_buffer()
+
+return M

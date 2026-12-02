@@ -1,4 +1,6 @@
-NvimConfig.config.lsp = {
+local lsp = vim.lsp
+
+local M = {
 
   front_end = function()
     lsp.enable("html-ls")
@@ -19,6 +21,8 @@ NvimConfig.config.lsp = {
 
 }
 
-NvimConfig.config.lsp.front_end()
-NvimConfig.config.lsp.back_end()
-NvimConfig.config.lsp.misc()
+M.front_end()
+M.back_end()
+M.misc()
+
+return M

@@ -1,3 +1,5 @@
+local icons = require("core.icons")
+
 require("mason").setup(
 	{
     -- Roslyn registries for C#

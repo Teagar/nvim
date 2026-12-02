@@ -12,8 +12,8 @@ Supports both normal buffers and floating windows (Telescope, Mason, WhichKey, e
 ============================================================================
 ]]--
 
--- Global state to track last printed buffer info to prevent duplicates
-_G._last_buf_info = { buf = nil, ft = nil, bt = nil }
+-- Last printed buffer info, to prevent duplicates
+local last_buf_info = { buf = nil, ft = nil, bt = nil }
 
 --- Prints buffer info if it changed
 local function debug_bufinfo(bufnr)
@@ -25,7 +25,7 @@ local function debug_bufinfo(bufnr)
     if ft == "notify" then return end
 
     -- Only print if buffer info changed
-    if _G._last_buf_info.buf ~= bufnr or _G._last_buf_info.ft ~= ft or _G._last_buf_info.bt ~= bt then
+    if last_buf_info.buf ~= bufnr or last_buf_info.ft ~= ft or last_buf_info.bt ~= bt then
         local name = vim.api.nvim_buf_get_name(bufnr)
         if name == "" then name = "[No Name]" end
 
@@ -43,8 +43,8 @@ local function debug_bufinfo(bufnr)
             name
         ))
 
-        -- Update global state
-        _G._last_buf_info = { buf = bufnr, ft = ft, bt = bt }
+        -- Update state
+        last_buf_info = { buf = bufnr, ft = ft, bt = bt }
     end
 end
 

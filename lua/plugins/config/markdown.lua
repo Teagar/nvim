@@ -1,3 +1,5 @@
+local icons = require("core.icons")
+
 return {
     enabled = true,
     render_modes = { 'n', 'c', 't' },

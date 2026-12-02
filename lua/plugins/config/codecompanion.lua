@@ -39,6 +39,6 @@ return {
 
   -- NOTE: The log_level is in `opts.opts`
   opts = {
-    log_level = "ERROR", -- DEBUG/TRACE só para depurar (gera log grande)
+    log_level = "ERROR", -- DEBUG/TRACE only for debugging (generates large logs)
   }
 }

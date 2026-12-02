@@ -11,11 +11,11 @@ return {
   },
 	{
     "github/copilot.vim",
-    -- Só carrega (e sobe o servidor do Copilot) quando você usa :Copilot, ex.: <leader>ae
+    -- Only loads (and starts the Copilot server) when :Copilot is used, e.g. <leader>ae
     cmd = "Copilot",
     init = function()
-      g.copilot_enabled = false
-      g.copilot_no_tab_map = true
+      vim.g.copilot_enabled = false
+      vim.g.copilot_no_tab_map = true
     end,
   }
 }

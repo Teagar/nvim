@@ -1,10 +1,7 @@
 M.config.mappings = {
 
   core = function ()
-    -- Copy and paste to system clipboard
-    keymap.set('n', 'y', '"+y', { noremap = true, silent = true })
-    keymap.set('n', 'p', '"+p', { noremap = true, silent = true })
-
+    -- y/p já usam o clipboard do sistema via opt.clipboard = "unnamedplus" (settings.lua)
     keymap.set('n', '<leader>e', ':NvimTreeToggle<CR>', { noremap = true, silent = true, desc = "Toggle Nvim-Tree" })
   end,
 
@@ -32,11 +29,12 @@ M.config.mappings = {
   end,
 
   buffer_control = function ()
-    keymap.set('n', 'tn', ':bnext<CR>',          { noremap = true, silent = true, desc = 'Go to next buffer' })
-    keymap.set('n', 'tp', ':bprevious<CR>',      { noremap = true, silent = true, desc = 'Go to previous buffer' })
-    keymap.set('n', 'td', ':bdelete<CR>',        { noremap = true, silent = true, desc = 'Delete the current buffer' })
-    keymap.set('n', 'tad', ':bufdo bd<CR>',      { noremap = true, silent = true, desc = 'Delete all buffers' })
-    keymap.set('n', '<leader>b', ':Telescope buffers<CR>', { noremap = true, silent = true, desc = 'Show all buffers' })
+    -- [b / ]b (buffer anterior/próximo) já vêm por padrão no Neovim 0.11+
+    keymap.set('n', '<leader>bn', ':bnext<CR>',             { noremap = true, silent = true, desc = 'Go to next buffer' })
+    keymap.set('n', '<leader>bp', ':bprevious<CR>',         { noremap = true, silent = true, desc = 'Go to previous buffer' })
+    keymap.set('n', '<leader>bd', ':bdelete<CR>',           { noremap = true, silent = true, desc = 'Delete the current buffer' })
+    keymap.set('n', '<leader>bD', ':%bdelete<CR>',          { noremap = true, silent = true, desc = 'Delete all buffers' })
+    keymap.set('n', '<leader>bb', ':Telescope buffers<CR>', { noremap = true, silent = true, desc = 'Show all buffers' })
   end,
 
 	notify = function ()
@@ -44,14 +42,12 @@ M.config.mappings = {
 	end,
 
 	gitsigns = function ()
-		keymap.set('n', '<leader>g', '', { noremap = true, silent = true, desc = 'Gitsigns'})
 		keymap.set('n', '<leader>gl', ':Gitsigns toggle_linehl<CR>', { noremap = true, silent = true, desc = 'Toggle Gitsigns line highlight'})
 		keymap.set('n', '<leader>gn', ':Gitsigns toggle_numhl<CR>', { noremap = true, silent = true, desc = 'Toggle Gitsigns number highlight'})
 		keymap.set('n', '<leader>gs', ':Gitsigns toggle_signs<CR>', { noremap = true, silent = true, desc = 'Toggle Gitsigns highlight'})
 	end,
 
 	telescope = function ()
-		keymap.set('n', '<leader>t', '', { desc = 'Telescope' })
 		keymap.set('n', '<leader>tf', ':Telescope find_files<CR>', { noremap = true, silent = true, desc = 'Find files' })
 		keymap.set('n', '<leader>tg', ':Telescope live_grep<CR>', { noremap = true, silent = true, desc = 'Live grep' })
 		keymap.set('n', '<leader>th', ':Telescope help_tags<CR>', { noremap = true, silent = true, desc = 'Help tags' })
@@ -66,7 +62,6 @@ M.config.mappings = {
   end,
 
   copilot = function ()
-    keymap.set('n', '<leader>a', '', { noremap = true, silent = true, desc = 'Copilot'})
     keymap.set('n', '<leader>ae', ':Copilot enable<CR>', { noremap = true, silent = true, desc = 'Enable Copilot inline'})
     keymap.set('n', '<leader>ad', ':Copilot disable<CR>', { noremap = true, silent = true, desc = 'Disable Copilot inline'})
 

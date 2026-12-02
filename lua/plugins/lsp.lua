@@ -1,9 +1,11 @@
 return {
-	{ "saghen/blink.cmp", build = "cargo build --release", version="1.*", opts = require("plugins.config.blink-cmp") },
-	{ "saghen/blink.indent", opts = require("plugins.config.blink-indent") },
+	-- blink.cmp fica sem lazy-load: ele registra as capabilities de completion antes dos LSPs subirem.
+	-- Sem `build`: com `version = "1.*"` o binário pré-compilado é baixado automaticamente.
+	{ "saghen/blink.cmp", version = "1.*", opts = function() return require("plugins.config.blink-cmp") end },
+	{ "saghen/blink.indent", event = { "BufReadPost", "BufNewFile" }, opts = function() return require("plugins.config.blink-indent") end },
 	{ 'windwp/nvim-autopairs', event = "InsertEnter", config = true },
   { "nvimtools/none-ls.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
-	{ "danymat/neogen", config = true, version = "*" },
-  { "MagicDuck/grug-far.nvim" }, -- see later
-  { "seblyng/roslyn.nvim", ft = "cs", opts = require("plugins.config.roslyn") }
+	{ "danymat/neogen", cmd = "Neogen", config = true, version = "*" },
+  { "MagicDuck/grug-far.nvim", cmd = { "GrugFar", "GrugFarWithin" } }, -- see later
+  { "seblyng/roslyn.nvim", ft = "cs", opts = function() return require("plugins.config.roslyn") end }
 }

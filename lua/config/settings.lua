@@ -53,7 +53,6 @@ NvimConfig.config.settings = function ()
   -- g.loaded_node_provider = 0    -- Disable node
   g.loaded_python3_provider = 0    -- Disable python3
 
-  vim.loader.enable()           -- Adds the Lua loader using the byte-compilation cache 
 end
 
 NvimConfig.config.settings()

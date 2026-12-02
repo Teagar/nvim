@@ -69,7 +69,13 @@ NvimConfig.config.mappings = {
         print('Copilot inline enabled: ' .. tostring(g.copilot_enabled))
     end, { noremap = true, silent = true, desc = 'Copilot inline status' })
 
-    keymap.set('i', '<C-y>', 'copilot#Accept("\\<CR>")', { expr = true, replace_keycodes = false })
+    -- copilot.vim é carregado sob demanda (:Copilot); antes disso <C-y> só insere <CR>, como o copilot#Accept faria sem sugestão
+    keymap.set('i', '<C-y>', function()
+      if g.loaded_copilot == 1 then
+        return vim.fn['copilot#Accept'](vim.keycode('<CR>'))
+      end
+      return vim.keycode('<CR>')
+    end, { expr = true, replace_keycodes = false, desc = 'Accept Copilot suggestion' })
   end,
 
   terminal = function ()

@@ -21,7 +21,7 @@ return {
     }
   },
 
- { "vyfor/cord.nvim", opts = require("plugins.config.cord") },
- { "ThePrimeagen/vim-be-good" }
+ { "vyfor/cord.nvim", event = "VeryLazy", opts = function() return require("plugins.config.cord") end },
+ { "ThePrimeagen/vim-be-good", cmd = "VimBeGood" }
 
 }

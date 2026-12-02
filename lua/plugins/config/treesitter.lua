@@ -35,8 +35,8 @@ if #missing > 0 then
 end
 
 -- Liga o highlight em qualquer buffer cujo parser esteja disponível
-autocmd("FileType", {
-  group = augroup("treesitter_start", { clear = true }),
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
   callback = function(args)
     pcall(vim.treesitter.start, args.buf)
   end,

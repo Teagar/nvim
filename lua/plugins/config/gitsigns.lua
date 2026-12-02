@@ -1,3 +1,5 @@
+local icons = require("core.icons")
+
 require("gitsigns").setup(
 {
 	signs = {

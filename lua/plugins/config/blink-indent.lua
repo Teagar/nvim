@@ -1,3 +1,5 @@
+local icons = require("core.icons")
+
 return {
 	blocked = {
 		-- buftypes = { "nofile" },	-- Disable indent in nofile buffers

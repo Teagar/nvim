@@ -5,6 +5,7 @@ local parsers = {
   "blade",
   "c_sharp",
   "css",
+  "hlsl",
   "html",
   "javascript",
   "json",

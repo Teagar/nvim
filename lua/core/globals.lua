@@ -1,7 +1,6 @@
 NvimConfig.core.icons = require("core.icons")
 
 NvimConfig.core.globals = function()
-  vim = vim
   opt = vim.opt
   wo = vim.wo
   lsp = vim.lsp

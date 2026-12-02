@@ -1,6 +1,6 @@
-M.core.icons = require("core.icons")
+NvimConfig.core.icons = require("core.icons")
 
-M.core.globals = function()
+NvimConfig.core.globals = function()
   vim = vim
   opt = vim.opt
   wo = vim.wo
@@ -10,7 +10,7 @@ M.core.globals = function()
   keymap = vim.keymap
   g = vim.g
   hl = vim.api.nvim_set_hl
-  icons = M.core.icons
+  icons = NvimConfig.core.icons
 end
 
-M.core.globals()
+NvimConfig.core.globals()

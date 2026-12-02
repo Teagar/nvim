@@ -1,4 +1,4 @@
-M.config.highlights = {
+NvimConfig.config.highlights = {
 	transparency = g.transparent_enabled or false,
 	theme = "cyberdream",
 
@@ -40,5 +40,5 @@ M.config.highlights = {
   end
 }
 
-M.config.highlights.diagnostic()
-M.config.highlights:colorscheme()
+NvimConfig.config.highlights.diagnostic()
+NvimConfig.config.highlights:colorscheme()

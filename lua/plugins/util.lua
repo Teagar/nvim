@@ -2,6 +2,15 @@ return {
   {
     "folke/which-key.nvim",
     event = "VeryLazy",
+    opts = {
+      spec = {
+        { "<leader>a", group = "Copilot" },
+        { "<leader>b", group = "Buffers" },
+        { "<leader>d", group = "Diagnostics" },
+        { "<leader>g", group = "Gitsigns" },
+        { "<leader>t", group = "Telescope" },
+      },
+    },
     keys = {
       {
         "<leader>?", function()

@@ -1,4 +1,4 @@
-M.core.requires = function()
+NvimConfig.core.requires = function()
 		require("config.settings")
 		require("config.lazy")
     require("config.mappings")
@@ -8,4 +8,4 @@ M.core.requires = function()
     -- require("config.debug") -- DebugMode
 end
 
-M.core.requires()
+NvimConfig.core.requires()

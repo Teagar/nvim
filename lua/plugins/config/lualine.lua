@@ -91,19 +91,6 @@ local file_name = {
   cond = conditions.buffer_not_empty,
 }
 
--- Fontes do none-ls (formatters/linters) registradas para o filetype, se o none-ls estiver em uso
-local null_ls_sources = function(filetype)
-  local ok, sources = pcall(require, "null-ls.sources")
-  if not ok then
-    return {}
-  end
-  local names = {}
-  for _, source in ipairs(sources.get_available(filetype)) do
-    table.insert(names, source.name)
-  end
-  return names
-end
-
 local lsp_info = {
   function()
     local names, seen = {}, {}
@@ -115,12 +102,9 @@ local lsp_info = {
     end
 
     for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
-      if client.name ~= "null-ls" and not client.name:lower():find("copilot") then
+      if not client.name:lower():find("copilot") then
         add(client.name)
       end
-    end
-    for _, name in ipairs(null_ls_sources(vim.bo.filetype)) do
-      add(name)
     end
 
     return #names > 0 and table.concat(names, ", ") or "LS Inactive"

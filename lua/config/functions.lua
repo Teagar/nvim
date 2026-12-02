@@ -1,4 +1,4 @@
-M.config.functions = {
+NvimConfig.config.functions = {
   relative_number = function()
     local numbertoggle = augroup("numbertoggle", { clear = true })
 
@@ -39,5 +39,5 @@ M.config.functions = {
 
 }
 
-M.config.functions.relative_number()
-M.config.functions.cursorline_buffer()
+NvimConfig.config.functions.relative_number()
+NvimConfig.config.functions.cursorline_buffer()

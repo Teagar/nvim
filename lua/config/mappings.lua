@@ -1,4 +1,4 @@
-M.config.mappings = {
+NvimConfig.config.mappings = {
 
   core = function ()
     -- y/p já usam o clipboard do sistema via opt.clipboard = "unnamedplus" (settings.lua)
@@ -77,13 +77,13 @@ M.config.mappings = {
   end
 }
 
-M.config.mappings.core()
-M.config.mappings.buffer_control()
-M.config.mappings.diagnostic()
-M.config.mappings.notify()
-M.config.mappings.gitsigns()
-M.config.mappings.telescope()
-M.config.mappings.colorizer()
-M.config.mappings.transparency()
-M.config.mappings.copilot()
-M.config.mappings.terminal()
+NvimConfig.config.mappings.core()
+NvimConfig.config.mappings.buffer_control()
+NvimConfig.config.mappings.diagnostic()
+NvimConfig.config.mappings.notify()
+NvimConfig.config.mappings.gitsigns()
+NvimConfig.config.mappings.telescope()
+NvimConfig.config.mappings.colorizer()
+NvimConfig.config.mappings.transparency()
+NvimConfig.config.mappings.copilot()
+NvimConfig.config.mappings.terminal()

@@ -1,7 +1,7 @@
-M = {}
-M.core = {}
-M.config = {}
-M.plugins = {}
+NvimConfig = {}
+NvimConfig.core = {}
+NvimConfig.config = {}
+NvimConfig.plugins = {}
 
 require("core.globals")
 require("core.requires")

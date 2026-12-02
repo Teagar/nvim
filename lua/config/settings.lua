@@ -1,4 +1,4 @@
-M.config.settings = function ()
+NvimConfig.config.settings = function ()
 	g.mapleader = " "
 	g.maplocalleader = "\\"
   g.netrw_banner = 0            -- Remove netrw banner for cleaner looking
@@ -56,4 +56,4 @@ M.config.settings = function ()
   vim.loader.enable()           -- Adds the Lua loader using the byte-compilation cache 
 end
 
-M.config.settings()
+NvimConfig.config.settings()

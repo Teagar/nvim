@@ -1,11 +1,9 @@
 return {
   cmd = { "vscode-html-language-server", "--stdio" },
+  -- JSX/TSX ficam com o typescript-ls
   filetypes = {
     "html",
     "blade",
-    "javascriptreact",
-    "typescriptreact",
-    "svelte",
     "razor"
   },
   root_markers = { "index.html", ".git" },

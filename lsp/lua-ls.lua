@@ -13,6 +13,11 @@ return {
   },
   settings = {
     Lua = {
+      runtime = { version = "LuaJIT" },
+      workspace = {
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME }, -- tipos da API vim.*
+      },
       diagnostics = {
 	disable = { "missing-fields" },
 	globals = {

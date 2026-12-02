@@ -93,6 +93,7 @@ return {
 		DividerLeft = "",
 		DividerRight = "",
 		Dot = "·",
+		DoubleChevronLeft = "«",
 		DoubleChevronRight = "»",
 		Ellipsis = "",
 		EmptyFolder = "",

@@ -1,4 +1,6 @@
-NvimConfig.config.highlights = {
+local icons = require("core.icons")
+
+local M = {
 	theme = "cyberdream",
 
 	-- Verify if theme has a config and exists
@@ -29,5 +31,7 @@ NvimConfig.config.highlights = {
   end
 }
 
-NvimConfig.config.highlights.diagnostic()
-NvimConfig.config.highlights:colorscheme()
+M.diagnostic()
+M:colorscheme()
+
+return M

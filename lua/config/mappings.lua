@@ -1,7 +1,10 @@
-NvimConfig.config.mappings = {
+local keymap = vim.keymap
+local g = vim.g
+
+local M = {
 
   core = function ()
-    -- y/p já usam o clipboard do sistema via opt.clipboard = "unnamedplus" (settings.lua)
+    -- y/p already use the system clipboard via opt.clipboard = "unnamedplus" (settings.lua)
     keymap.set('n', '<leader>e', ':NvimTreeToggle<CR>', { noremap = true, silent = true, desc = "Toggle Nvim-Tree" })
   end,
 
@@ -23,7 +26,7 @@ NvimConfig.config.mappings = {
   end,
 
   buffer_control = function ()
-    -- [b / ]b (buffer anterior/próximo) já vêm por padrão no Neovim 0.11+
+    -- [b / ]b (previous/next buffer) are built-in defaults since Neovim 0.11
     keymap.set('n', '<leader>bn', ':bnext<CR>',             { noremap = true, silent = true, desc = 'Go to next buffer' })
     keymap.set('n', '<leader>bp', ':bprevious<CR>',         { noremap = true, silent = true, desc = 'Go to previous buffer' })
     keymap.set('n', '<leader>bd', ':bdelete<CR>',           { noremap = true, silent = true, desc = 'Delete the current buffer' })
@@ -63,7 +66,7 @@ NvimConfig.config.mappings = {
         print('Copilot inline enabled: ' .. tostring(g.copilot_enabled))
     end, { noremap = true, silent = true, desc = 'Copilot inline status' })
 
-    -- copilot.vim é carregado sob demanda (:Copilot); antes disso <C-y> só insere <CR>, como o copilot#Accept faria sem sugestão
+    -- copilot.vim is loaded on demand (:Copilot); until then <C-y> just inserts <CR>, as copilot#Accept does with no suggestion
     keymap.set('i', '<C-y>', function()
       if g.loaded_copilot == 1 then
         return vim.fn['copilot#Accept'](vim.keycode('<CR>'))
@@ -77,13 +80,15 @@ NvimConfig.config.mappings = {
   end
 }
 
-NvimConfig.config.mappings.core()
-NvimConfig.config.mappings.buffer_control()
-NvimConfig.config.mappings.diagnostic()
-NvimConfig.config.mappings.notify()
-NvimConfig.config.mappings.gitsigns()
-NvimConfig.config.mappings.telescope()
-NvimConfig.config.mappings.colorizer()
-NvimConfig.config.mappings.transparency()
-NvimConfig.config.mappings.copilot()
-NvimConfig.config.mappings.terminal()
+M.core()
+M.buffer_control()
+M.diagnostic()
+M.notify()
+M.gitsigns()
+M.telescope()
+M.colorizer()
+M.transparency()
+M.copilot()
+M.terminal()
+
+return M

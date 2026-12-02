@@ -5,12 +5,6 @@ NvimConfig.config.mappings = {
     keymap.set('n', '<leader>e', ':NvimTreeToggle<CR>', { noremap = true, silent = true, desc = "Toggle Nvim-Tree" })
   end,
 
-  insert = function ()
-    keymap.set('n', 'op', 'o<Esc>k',    { noremap = true, silent = true, desc = "Add an empty line below" })
-    keymap.set('n', 'oi', 'O<Esc>j',    { noremap = true, silent = true, desc = "Add an empty line above" })
-    keymap.set('n', 'oo', 'A<CR>',      { noremap = true, silent = true, desc = "Insert above" })
-  end,
-
   diagnostic = function ()
 
     local toggleVirtualLines = function()

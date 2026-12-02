@@ -1,3 +1,3 @@
--- Mason fica sem lazy-load: o setup coloca ~/.local/share/nvim/mason/bin no PATH,
--- e os LSPs (lua-language-server, intelephense...) precisam disso ao abrir o primeiro arquivo.
+-- Mason is not lazy-loaded: its setup adds ~/.local/share/nvim/mason/bin to PATH,
+-- and the LSPs (lua-language-server, intelephense...) need it when the first file is opened.
 return { { "mason-org/mason.nvim", config = function() require("plugins.config.mason") end } }

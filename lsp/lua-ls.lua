@@ -16,7 +16,7 @@ return {
       runtime = { version = "LuaJIT" },
       workspace = {
         checkThirdParty = false,
-        library = { vim.env.VIMRUNTIME }, -- tipos da API vim.*
+        library = { vim.env.VIMRUNTIME }, -- vim.* API types
       },
       diagnostics = {
 	disable = { "missing-fields" },

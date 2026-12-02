@@ -1,2 +1,2 @@
-vim.loader.enable() -- cache de bytecode Lua; precisa vir antes de qualquer require
+vim.loader.enable() -- Lua bytecode cache; must run before any require
 require("core")

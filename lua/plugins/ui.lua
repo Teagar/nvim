@@ -8,7 +8,7 @@ return {
     dependencies = { "MunifTanjim/nui.nvim", { "rcarriga/nvim-notify", opts = function() return require("plugins.config.notify") end } },
   },
   { "nvim-lualine/lualine.nvim", event = "VeryLazy", config = function() require("plugins.config.lualine") end, dependencies = { "nvim-tree/nvim-web-devicons" } },
-  -- nvim-tree sem lazy-load para continuar abrindo no lugar do netrw com `nvim <pasta>`
+  -- nvim-tree is not lazy-loaded so it keeps replacing netrw on `nvim <dir>`
   { "nvim-tree/nvim-tree.lua", opts = function() return require("plugins.config.nvim-tree") end },
   {
     'MeanderingProgrammer/render-markdown.nvim',

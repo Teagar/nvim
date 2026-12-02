@@ -1,6 +1,6 @@
 require('neogen').setup {
     enabled = true,
-    snippet_engine = "luasnip",
+    snippet_engine = "nvim", -- vim.snippet nativo (luasnip não está instalado)
     languages = {
         lua = {
             template = {

@@ -9,3 +9,9 @@ end
 map("<leader>mb", dotnet.build, "Build project")
 map("<leader>mr", dotnet.run, "Run project")
 map("<leader>mc", dotnet.content, "Open MonoGame content (MGCB editor / Builder.cs)")
+
+-- Restore a freshly created project in the background so Roslyn gets its NuGet references
+local project = dotnet.project()
+if project then
+  dotnet.ensure_restored(project)
+end

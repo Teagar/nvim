@@ -81,23 +81,57 @@ local function exec(cmd, opts, on_exit)
 end
 
 --- The solution layout needs one solution-wide restore before a platform project builds on its own
-local function ensure_restored(project, on_done)
-  local content = project.root .. "/Content"
-  if not project.sln
-    or vim.fn.filereadable(content .. "/BuildContent.targets") == 0
-    or vim.fn.filereadable(content .. "/obj/project.assets.json") == 1 then
-    return on_done(true)
+--- True if the game project (and, in the solution layout, the Content Builder) was never restored
+---@param project dotnet.Project
+local function needs_restore(project)
+  local dirs = { project.dir }
+  if vim.fn.filereadable(project.root .. "/Content/BuildContent.targets") == 1 then
+    table.insert(dirs, project.root .. "/Content")
   end
-  notify("Restoring " .. vim.fs.basename(project.sln) .. " (first build)...")
-  exec({ "dotnet", "restore", project.sln }, { cwd = project.root }, function(ok, output)
-    if not ok then
+  for _, dir in ipairs(dirs) do
+    if vim.fn.filereadable(dir .. "/obj/project.assets.json") == 0 then
+      return true
+    end
+  end
+  return false
+end
+
+-- Restores in progress, by project root: callbacks waiting for the result
+local restoring = {}
+
+--- Restores the solution (or project) once if it was never restored. Without it Roslyn loads the
+--- projects without their NuGet packages and reports bogus errors (e.g. missing MonoGame types);
+--- it reloads them by itself once the restore finishes.
+---@param project dotnet.Project
+---@param on_done? fun(ok: boolean)
+function M.ensure_restored(project, on_done)
+  on_done = on_done or function() end
+  if not needs_restore(project) then return on_done(true) end
+
+  local root = project.root
+  if restoring[root] then
+    table.insert(restoring[root], on_done)
+    return
+  end
+  restoring[root] = { on_done }
+
+  local target = project.sln or project.csproj
+  notify("Restoring " .. vim.fs.basename(target) .. " (first use)...")
+  exec({ "dotnet", "restore", target }, { cwd = root }, function(ok, output)
+    if ok then
+      notify("Restore finished")
+    else
       vim.fn.setqflist({}, " ", { title = "dotnet restore", lines = vim.split(output, "\n", { trimempty = true }) })
       notify("Restore failed, see the quickfix list", vim.log.levels.ERROR)
       vim.cmd("botright copen")
     end
-    on_done(ok)
+    local callbacks = restoring[root]
+    restoring[root] = nil
+    for _, cb in ipairs(callbacks) do cb(ok) end
   end)
 end
+
+local ensure_restored = M.ensure_restored
 
 --- Async `dotnet build`; errors and warnings go to the quickfix list
 ---@param on_done? fun(ok: boolean, project?: dotnet.Project)

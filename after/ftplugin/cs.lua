@@ -8,4 +8,4 @@ end
 
 map("<leader>mb", dotnet.build, "Build project")
 map("<leader>mr", dotnet.run, "Run project")
-map("<leader>mc", dotnet.content_editor, "Open MonoGame content editor")
+map("<leader>mc", dotnet.content, "Open MonoGame content (MGCB editor / Builder.cs)")

@@ -17,19 +17,24 @@ dap.configurations.cs = {
     -- nvim-dap evaluates this inside a coroutine, so it can wait for the async build
     program = function()
       local co = coroutine.running()
-      dotnet.build(function(ok) coroutine.resume(co, ok) end)
-      if not coroutine.yield() then
+      dotnet.build(function(ok, project) coroutine.resume(co, ok, project) end)
+      local ok, project = coroutine.yield()
+      if not ok then
         return dap.ABORT
       end
 
-      local dlls = dotnet.find_dlls()
-      if #dlls == 0 then
-        vim.notify("No built assembly found in bin/Debug", vim.log.levels.ERROR, { title = "DAP" })
+      dotnet.target_path(project, function(path) coroutine.resume(co, path) end)
+      local path = coroutine.yield()
+      if not path then
+        vim.notify("Built assembly not found", vim.log.levels.ERROR, { title = "DAP" })
         return dap.ABORT
       end
-      return dlls[1]
+      return path
     end,
-    cwd = function() return dotnet.project_dir() or vim.fn.getcwd() end,
+    cwd = function()
+      local project = dotnet.project()
+      return project and project.dir or vim.fn.getcwd()
+    end,
   },
 }
 
